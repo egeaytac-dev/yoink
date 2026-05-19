@@ -1,0 +1,7 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/ui">
+    <file>icons/download.svg</file>
+    <file>icons/folder.svg</file>
+    <file>icons/fetch.svg</file>
+</qresource>
+</RCC>

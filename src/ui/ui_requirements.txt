@@ -1,0 +1,70 @@
+UI Gereksinimleri — viga_reborn
+
+Genel Stil
+- Tema: Dark (varsayılan)
+- Accent renk: #EF4444
+- Köşe yarıçapı: 0px (keskin hatlar)
+- Yazı tipi: Sistem fontu (system font)
+- Tasarım: Şık, düşük görsel yük, kart tabanlı düzen
+
+Düzen (Layout)
+- Header: URL giriş alanı + "Fetch Info" butonu
+- Sol kart (meta_card):
+  - Thumbnail (sabit boyut 320x180)
+  - Başlık (elide; uzunsa tooltip göster)
+  - Yükleyen / uploader (elide + tooltip)
+- Sağ kart (controls_card):
+  - İçerik türü seçici (video / audio)
+  - Container/format seçici (video: mp4,mkv,mov,webm; audio: mp3,wav,m4a,aac,opus,flac)
+  - Quality seçici (backend'den dinamik doldurulacak; audio için bitrate seçenekleri gösterilecek)
+  - Büyük birincil buton: "Download · Convert" (objectName: primary)
+  - İlerleme çubuğu (objectName: progressBar)
+  - Detay etiket alanı (objectName: details)
+  - Kayıt klasörü satırı: klasör yolu, Choose, Open (objectName: folderpath)
+- Durum etiketi (objectName: status)
+
+Davranış / UX Kuralları
+- Uzun metinler pencereyi genişletmesin: elide et ve tam metni tooltip'te göster.
+- İlerleme çubuğu görsel + yüzdelik; ayrıca `indirilen / toplam` boyut ve anlık hız gösterimi (ör. "3.2 MB / 12.6 MB — 26% — 1.1 MB/s").
+- İndirme tamamlandığında ilerleme çubuğunu sıfırla (0) ama details/metadataları koru.
+- Thumbnail arka planda yüklenmeli (requests veya alternatif), UI thread bloke edilmemeli; QPixmapCache veya benzeri önbellek kullanılmalı.
+- Tüm önemli widget'lara anlamlı `objectName` atamaları (QSS hedeflemesi için).
+- Format / quality combo'ları sadece uygun olduğunda aktif olsun.
+
+Backend ile Entegrasyon
+- Format/quality listesini backend `info` verisinden al ve UI'ya yansıt.
+- Extractor-aware fallback: eğer istenen format/extractor hatası olursa `info['formats']` inceleyip mantıklı fallback'ler dener (combined format ≤ hedef, yoksa bestvideo+bestaudio vs.).
+- `.converted.` ve `.extracted.` gibi geçici dosyalar her durumda güvenli şekilde temizlensin.
+- İlerleme ve hız bilgisi hem yt-dlp hem ffmpeg aşamalarında mümkün olduğunca doğru toplanıp UI'ya gönderilsin.
+
+Hata Yönetimi
+- Kullanıcıya bildirilecek hata dialog'ları ve details alanı; hata mesajları anlaşılır olmalı.
+- ffmpeg stderr okumasında Unicode hatalarına tolerans (errors='replace') ve temiz logging.
+
+Paketleme
+- Windows onefile EXE hedefi: PyInstaller kullanılarak tek exe oluşturulacak.
+- Vendor ikili dosyalar (deno.exe veya node.exe, ffmpeg.exe) `vendor/` içerisine konulacak ve onefile içine gömülecek (`--add-binary` veya spec düzenlemesi).
+- `styles.qss` ve `icons/*` PyInstaller `datas`/spec ile dahil edilecek.
+
+QSS / Tema
+- `src/ui/styles.qss` ile tema uygulanacak; dark card-based stiller, accent #EF4444, köşeler 0px, sistem fontu.
+- ObjectName'ler: meta_card, controls_card, primary, progressBar, thumbnail, title, details, folderpath, status vb. hedeflenmiş olmalı.
+
+Test / Kabul Kriterleri
+- Smoke test: uygulama başlatılmalı, QSS uygulanmalı, başlık/thumbnail/format listeleri gözlemlenmeli.
+- Packaging test: onefile exe içinde styles ve icons açılışta doğru şekilde uygulanmalı.
+
+Geliştirici Notları
+- Tema loader: src/ui/theme.py
+- Stil dosyası: src/ui/styles.qss
+- Ana UI: src/ui/app.py
+- YTDLP wrapper: src/backend/ytdlp_wrapper.py
+- Format selector: src/backend/format_selector.py
+
+Öncelik Sıralaması
+1) Görünüm ve stil (Dark, #EF4444, keskin hatlar)
+2) İlerleme, hız ve boyut göstergeleri
+3) Güvenli fallback ve temp dosya temizliği
+4) Onefile paketleme ve vendor ikililerinin gömülmesi
+
+Not: Bu dosya UI tasarımcısına ve geliştiriciye referans olarak kullanılacaktır; GUI ile ilgili kesin değişiklikler gönderdiğiniz kod baz alınarak apply_patch ile uygulanacaktır.

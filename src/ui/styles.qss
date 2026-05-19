@@ -1,0 +1,96 @@
+/* Full redesign QSS: card layout, sharp corners, readable typography */
+* {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    color: #E6EEF3;
+}
+
+QWidget {
+    background-color: #071019;
+    color: #E6EEF3;
+}
+
+/* Header */
+QFrame#header {
+    background: transparent;
+    border: none;
+}
+QLineEdit {
+    background-color: #071018;
+    border: 1px solid #162028;
+    padding: 8px 10px;
+    border-radius: 0px;
+    color: #E6EEF3;
+    min-height: 34px;
+}
+
+/* Card panels */
+QFrame#meta_card, QFrame#controls_card {
+    background-color: #0B1116;
+    border: 1px solid #162028;
+    padding: 12px;
+    border-radius: 0px;
+}
+
+/* Thumbnail */
+QLabel#thumbnail {
+    background-color: #051018;
+    border: 1px solid #162028;
+}
+
+/* Title and subtitle */
+QLabel#title {
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+}
+QLabel#subtitle {
+    color: #9AA7B2;
+    font-size: 12px;
+}
+
+/* Controls */
+QLabel { color: #CFE6F3; }
+QComboBox, QSpinBox {
+    background-color: #071018;
+    border: 1px solid #162028;
+    color: #E6EEF3;
+    min-height: 30px;
+}
+
+/* Buttons */
+QPushButton {
+    background-color: #15222A;
+    border: 1px solid #21313A;
+    color: #E6EEF3;
+    padding: 6px 10px;
+    border-radius: 0px;
+    min-height: 30px;
+}
+QPushButton:hover { background-color: #1B2A33; }
+
+/* Primary (prominent) */
+QPushButton#primary {
+    background-color: #EF4444;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    min-height: 44px;
+}
+QPushButton#primary:hover { background-color: #d63d3d; }
+
+/* Progress */
+QProgressBar#progressBar {
+    background-color: #081017;
+    border: 1px solid #162028;
+    height: 14px;
+    border-radius: 0px;
+}
+QProgressBar#progressBar::chunk { background-color: #EF4444; }
+
+/* Muted details */
+QLabel#details { color: #9AA7B2; font-size: 11px; }
+
+/* Footer/status */
+QLabel#status { color: #9AA7B2; font-size: 12px; }

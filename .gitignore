@@ -1,0 +1,55 @@
+# Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env/
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.*
+
+# Build / distribution
+dist/
+build/
+out/
+*.egg-info/
+.eggs/
+*.whl
+*.zip
+*.tar.gz
+*.pkg
+
+# PyInstaller / binary artifacts
+*.spec
+*.exe
+*.dll
+*.so
+*.pdb
+
+# Vendor binaries (ffmpeg, etc.) - keep licenses/docs only if needed
+vendor/**/bin/
+vendor/**/lib/
+vendor/**/ffmpeg*.exe
+vendor/**/ffprobe*.exe
+vendor/**/ffplay*.exe
+
+# Logs / caches
+logs/
+*.log
+.cache/
+.pytest_cache/
+
+# Misc
+*.swp
+*~
